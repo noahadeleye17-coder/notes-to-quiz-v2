@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* The page has its own light theme, so dark: styles only apply inside a .dark
+   wrapper (which this app never adds) instead of following the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f3f3f4;
+  --foreground: #16171a;
+  --card: #ffffff;
+  --card-foreground: #16171a;
+  --popover: #ffffff;
+  --popover-foreground: #16171a;
+  --primary: #111214;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e9eb;
+  --secondary-foreground: #16171a;
+  --muted: #ebebee;
+  --muted-foreground: #63666e;
+  --accent: #f1f1f3;
+  --accent-foreground: #16171a;
+  --destructive: #b42318;
+  --border: #e3e3e7;
+  --input: #dcdce1;
+  --ring: #111214;
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.4s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #111214;
+  color: #ffffff;
+}
+
+.hero-surface {
+  background-color: #17181b;
+  background-image:
+    radial-gradient(60% 70% at 88% 8%, rgba(196, 200, 207, 0.55) 0%, rgba(196, 200, 207, 0) 60%),
+    radial-gradient(55% 65% at 4% 98%, rgba(84, 88, 96, 0.65) 0%, rgba(84, 88, 96, 0) 62%),
+    radial-gradient(45% 55% at 55% 112%, rgba(120, 124, 132, 0.45) 0%, rgba(120, 124, 132, 0) 65%),
+    linear-gradient(158deg, #131417 0%, #24262b 42%, #5f646c 100%);
+}
+
+.paper-surface {
+  background-color: #f3f3f4;
+  background-image: radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
